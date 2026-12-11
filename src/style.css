@@ -37,6 +37,31 @@ main {
   opacity: 0.85;
 }
 
+.ribbon-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.compare-link {
+  flex: none;
+  color: #d7f0e4;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 6px 13px;
+  white-space: nowrap;
+}
+
+.compare-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
 nav {
   display: flex;
   gap: 18px;

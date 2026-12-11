@@ -2,4 +2,6 @@ node_modules/
 dist/
 .git/
 docs/verification/screenshots/
+docs/compare-verification/screenshots/
+docs/compare-verification/baseline/
 publication-report.json

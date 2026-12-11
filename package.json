@@ -12,6 +12,7 @@
     "publish:initial": "CAPTION_POLICY=materials/policy.json npm run build",
     "publish:correction": "CAPTION_POLICY=materials/policy-next.json npm run build",
     "verify": "node scripts/verify.mjs",
+    "verify:compare": "node scripts/compare-verify.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "vite": "6.3.5"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
     "playwright": "^1.65.1",

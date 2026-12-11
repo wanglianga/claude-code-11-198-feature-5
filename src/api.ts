@@ -2,7 +2,7 @@ import type { CaptionLayout, CueSlot, Edition } from './types';
 
 /**
  * 前端只读取公开目录 captions/ 下的静态 JSON。
- * 公开文件本身已在发布管线中完成资格过滤与内审剥离，
+ * 公开文件本身已在发布管线中完成资格过滤与内部审阅标注剥离，
  * 这里不做任何二次拼装，也不存在内部字段可供渲染。
  */
 const base = `${import.meta.env.BASE_URL}captions/`;

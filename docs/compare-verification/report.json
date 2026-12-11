@@ -1,0 +1,858 @@
+{
+  "task": "feature-5-compare",
+  "executedAt": "2026-12-11T23:14:50.462Z",
+  "runtime": {
+    "node": "v22.14.0",
+    "playwright": "1.65.1"
+  },
+  "viewport": {
+    "width": 820,
+    "height": 700
+  },
+  "emptyCacheContext": "browser.newContext({ viewport, locale }) 全新隔离上下文",
+  "baseUrl": "http://127.0.0.1:8902/",
+  "policy": {
+    "withdrawn": [
+      17
+    ],
+    "editionDenied": {
+      "A": [],
+      "B": [
+        35
+      ]
+    }
+  },
+  "expectedCounts": {
+    "交通": {
+      "changed": 0,
+      "a-only": 0,
+      "b-only": 0,
+      "neither": 5,
+      "same": 27
+    },
+    "照明": {
+      "changed": 1,
+      "a-only": 2,
+      "b-only": 1,
+      "neither": 4,
+      "same": 24
+    },
+    "无障碍": {
+      "changed": 0,
+      "a-only": 0,
+      "b-only": 0,
+      "neither": 4,
+      "same": 28
+    }
+  },
+  "observedCounts": {
+    "照明": {
+      "changed": 1,
+      "a-only": 2,
+      "b-only": 1,
+      "neither": 4,
+      "same": 24,
+      "all": 32
+    },
+    "交通": {
+      "changed": 0,
+      "a-only": 0,
+      "b-only": 0,
+      "neither": 5,
+      "same": 27,
+      "all": 32
+    },
+    "无障碍": {
+      "changed": 0,
+      "a-only": 0,
+      "b-only": 0,
+      "neither": 4,
+      "same": 28,
+      "all": 32
+    }
+  },
+  "spotChecks": [
+    {
+      "name": "视口为 820×700",
+      "pass": true,
+      "detail": {
+        "width": 820,
+        "height": 700
+      }
+    },
+    {
+      "name": "默认进入照明议程",
+      "pass": true,
+      "detail": {
+        "selectZone": "1"
+      }
+    },
+    {
+      "name": "照明·全部渲染 32 个原编号且升序",
+      "pass": true,
+      "detail": {
+        "count": 32,
+        "first": 33,
+        "last": 64
+      }
+    },
+    {
+      "name": "照明计数按钮「更正」=1",
+      "pass": true,
+      "detail": {
+        "observed": 1,
+        "expected": 1
+      }
+    },
+    {
+      "name": "照明计数按钮「仅历史公开」=2",
+      "pass": true,
+      "detail": {
+        "observed": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "照明计数按钮「仅新版公开」=1",
+      "pass": true,
+      "detail": {
+        "observed": 1,
+        "expected": 1
+      }
+    },
+    {
+      "name": "照明计数按钮「两版均空」=4",
+      "pass": true,
+      "detail": {
+        "observed": 4,
+        "expected": 4
+      }
+    },
+    {
+      "name": "照明计数按钮「一致」=24",
+      "pass": true,
+      "detail": {
+        "observed": 24,
+        "expected": 24
+      }
+    },
+    {
+      "name": "照明「全部」计数=32",
+      "pass": true,
+      "detail": {
+        "observed": 32
+      }
+    },
+    {
+      "name": "摘要 data-counts 与独立重算一致",
+      "pass": true,
+      "detail": {
+        "observed": "{\"changed\":1,\"a-only\":2,\"b-only\":1,\"neither\":4,\"same\":24}"
+      }
+    },
+    {
+      "name": "第33条为 changed 且双版原话均在、确实不同",
+      "pass": true,
+      "detail": {
+        "status": "changed",
+        "a": "站台照明，公开第 33 条。居民建议在北门过街点周末增开一处入口，理由是减少雨天绕行。反馈统一归入本次公开记录。",
+        "b": "站台照明，B版正式更正。居民建议在北门过街点周末增开一处入口，理由是减少雨天绕行。反馈统一归入本次公开记录。"
+      }
+    },
+    {
+      "name": "第33条差异字符高亮已渲染且文本完整",
+      "pass": true,
+      "detail": {
+        "aMarks": 1,
+        "bMarks": 1
+      }
+    },
+    {
+      "name": "第35条仅 A 可读：a-only、A 逐字、B 空栏",
+      "pass": true,
+      "detail": {
+        "status": "a-only",
+        "a": "站点调整，公开第 35 条。居民建议在东桥候车区周末增开一处",
+        "bText": "\"\"",
+        "bBlank": true
+      }
+    },
+    {
+      "name": "第37条仅 A 可读：a-only、A 逐字、B 空栏",
+      "pass": true,
+      "detail": {
+        "status": "a-only",
+        "a": "站点调整，公开第 37 条。居民建议在社区服务站保留旧入口一",
+        "bText": "\"\"",
+        "bBlank": true
+      }
+    },
+    {
+      "name": "第38条仅 B 可读：b-only、A 空栏、B 为获准原话",
+      "pass": true,
+      "detail": {
+        "status": "b-only",
+        "a": "\"\"",
+        "b": "站点调整，公开第 38 条。居民建议在东桥候车区补充夜间指引，理由是方便晚班乘客"
+      }
+    },
+    {
+      "name": "第38条 A 侧内部未公开样本文字不得出现在 DOM",
+      "pass": true,
+      "detail": {
+        "internal": "【未公开样本 A-037】仅供当次内审。"
+      }
+    },
+    {
+      "name": "照明两边均空位置第34条两栏皆空",
+      "pass": true,
+      "detail": {
+        "status": "neither"
+      }
+    },
+    {
+      "name": "照明两边均空位置第42条两栏皆空",
+      "pass": true,
+      "detail": {
+        "status": "neither"
+      }
+    },
+    {
+      "name": "照明两边均空位置第50条两栏皆空",
+      "pass": true,
+      "detail": {
+        "status": "neither"
+      }
+    },
+    {
+      "name": "照明两边均空位置第58条两栏皆空",
+      "pass": true,
+      "detail": {
+        "status": "neither"
+      }
+    },
+    {
+      "name": "照明筛选「更正」可见编号=33",
+      "pass": true,
+      "detail": {
+        "observed": [
+          33
+        ],
+        "expected": [
+          33
+        ]
+      }
+    },
+    {
+      "name": "照明处于「更正」过滤时分类计数仍对应全部 32 编号",
+      "pass": true,
+      "detail": {
+        "countsAfterFilter": {
+          "filter-all": 32,
+          "changed": 1,
+          "a-only": 2,
+          "b-only": 1,
+          "neither": 4,
+          "same": 24
+        }
+      }
+    },
+    {
+      "name": "过滤摘要显示当前条数 1",
+      "pass": true,
+      "detail": {
+        "summary": "照明 · 本议程全部 32 个原编号分类计数： 更正 1、仅历史公开 2、仅新版公开 1、两版均空 4、一致 24。 计数对应全部原编号，不随当前筛选缩小；当前「更正」显示 1 条。"
+      }
+    },
+    {
+      "name": "照明筛选「仅历史公开」可见编号=35,37",
+      "pass": true,
+      "detail": {
+        "observed": [
+          35,
+          37
+        ],
+        "expected": [
+          35,
+          37
+        ]
+      }
+    },
+    {
+      "name": "照明处于「仅历史公开」过滤时分类计数仍对应全部 32 编号",
+      "pass": true,
+      "detail": {
+        "countsAfterFilter": {
+          "filter-all": 32,
+          "changed": 1,
+          "a-only": 2,
+          "b-only": 1,
+          "neither": 4,
+          "same": 24
+        }
+      }
+    },
+    {
+      "name": "过滤摘要显示当前条数 2",
+      "pass": true,
+      "detail": {
+        "summary": "照明 · 本议程全部 32 个原编号分类计数： 更正 1、仅历史公开 2、仅新版公开 1、两版均空 4、一致 24。 计数对应全部原编号，不随当前筛选缩小；当前「仅历史公开」显示 2 条。"
+      }
+    },
+    {
+      "name": "照明筛选「仅新版公开」可见编号=38",
+      "pass": true,
+      "detail": {
+        "observed": [
+          38
+        ],
+        "expected": [
+          38
+        ]
+      }
+    },
+    {
+      "name": "照明处于「仅新版公开」过滤时分类计数仍对应全部 32 编号",
+      "pass": true,
+      "detail": {
+        "countsAfterFilter": {
+          "filter-all": 32,
+          "changed": 1,
+          "a-only": 2,
+          "b-only": 1,
+          "neither": 4,
+          "same": 24
+        }
+      }
+    },
+    {
+      "name": "过滤摘要显示当前条数 1",
+      "pass": true,
+      "detail": {
+        "summary": "照明 · 本议程全部 32 个原编号分类计数： 更正 1、仅历史公开 2、仅新版公开 1、两版均空 4、一致 24。 计数对应全部原编号，不随当前筛选缩小；当前「仅新版公开」显示 1 条。"
+      }
+    },
+    {
+      "name": "照明筛选「两版均空」可见编号=34,42,50,58",
+      "pass": true,
+      "detail": {
+        "observed": [
+          34,
+          42,
+          50,
+          58
+        ],
+        "expected": [
+          34,
+          42,
+          50,
+          58
+        ]
+      }
+    },
+    {
+      "name": "照明处于「两版均空」过滤时分类计数仍对应全部 32 编号",
+      "pass": true,
+      "detail": {
+        "countsAfterFilter": {
+          "filter-all": 32,
+          "changed": 1,
+          "a-only": 2,
+          "b-only": 1,
+          "neither": 4,
+          "same": 24
+        }
+      }
+    },
+    {
+      "name": "过滤摘要显示当前条数 4",
+      "pass": true,
+      "detail": {
+        "summary": "照明 · 本议程全部 32 个原编号分类计数： 更正 1、仅历史公开 2、仅新版公开 1、两版均空 4、一致 24。 计数对应全部原编号，不随当前筛选缩小；当前「两版均空」显示 4 条。"
+      }
+    },
+    {
+      "name": "交通切换后筛选重置为全部且 32 条",
+      "pass": true,
+      "detail": {
+        "count": 32
+      }
+    },
+    {
+      "name": "交通计数「更正」=0",
+      "pass": true,
+      "detail": {
+        "observed": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "交通计数「仅历史公开」=0",
+      "pass": true,
+      "detail": {
+        "observed": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "交通计数「仅新版公开」=0",
+      "pass": true,
+      "detail": {
+        "observed": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "交通计数「两版均空」=5",
+      "pass": true,
+      "detail": {
+        "observed": 5,
+        "expected": 5
+      }
+    },
+    {
+      "name": "交通计数「一致」=27",
+      "pass": true,
+      "detail": {
+        "observed": 27,
+        "expected": 27
+      }
+    },
+    {
+      "name": "交通·两版均空编号=[2,10,17,18,26]",
+      "pass": true,
+      "detail": {
+        "observed": [
+          2,
+          10,
+          17,
+          18,
+          26
+        ]
+      }
+    },
+    {
+      "name": "交通第17条（全局撤回）两栏留空且编号时间保留 32–34 秒",
+      "pass": true,
+      "detail": {
+        "card17": {
+          "id": 17,
+          "status": "neither",
+          "timeText": "32–34 秒",
+          "aText": "",
+          "aBlank": true,
+          "aHtml": "",
+          "aMarks": 0,
+          "bText": "",
+          "bBlank": true,
+          "bHtml": "",
+          "bMarks": 0
+        }
+      }
+    },
+    {
+      "name": "交通·一致共 27 条且每条双栏逐字相同",
+      "pass": true,
+      "detail": {
+        "count": 27
+      }
+    },
+    {
+      "name": "交通第3条双版一致且原样显示尖括号与 &（文本节点，非注入元素）",
+      "pass": true,
+      "detail": {
+        "a": "公开说明：区域 <东厅>、标记 A & B 是原话的一部分。",
+        "b": "公开说明：区域 <东厅>、标记 A & B 是原话的一部分。"
+      }
+    },
+    {
+      "name": "第3条 <东厅> 被转义为文本（innerHTML 含 &lt;东厅&gt; / &amp;，无未知标签节点）",
+      "pass": true,
+      "detail": {
+        "html": "公开说明：区域 &lt;东厅&gt;、标记 A &amp; B 是原话的一部分。",
+        "unknownTagCount": 0,
+        "childTags": []
+      }
+    },
+    {
+      "name": "无障碍计数 same=28 / neither=4，均空编号 66,74,82,90",
+      "pass": true,
+      "detail": {
+        "counts": [
+          [
+            "filter-all",
+            32
+          ],
+          [
+            "changed",
+            0
+          ],
+          [
+            "a-only",
+            0
+          ],
+          [
+            "b-only",
+            0
+          ],
+          [
+            "neither",
+            4
+          ],
+          [
+            "same",
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "name": "从无障碍返回照明后仍为完整 32 条、计数恢复且筛选重置全部",
+      "pass": true,
+      "detail": {
+        "counts": [
+          [
+            "filter-all",
+            32
+          ],
+          [
+            "changed",
+            1
+          ],
+          [
+            "a-only",
+            2
+          ],
+          [
+            "b-only",
+            1
+          ],
+          [
+            "neither",
+            4
+          ],
+          [
+            "same",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "name": "主发布页 publication.html 存在指向 ./compare.html 的对读入口",
+      "pass": true,
+      "detail": {
+        "linkHref": "./compare.html"
+      }
+    }
+  ],
+  "budget": {
+    "limitBytes": 69632,
+    "limitKiB": 68,
+    "maxCaptionBodyBytes": 5867,
+    "files": [
+      {
+        "path": "captions/A-1.json",
+        "bytes": 5633,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/B-1.json",
+        "bytes": 5476,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/A-0.json",
+        "bytes": 5510,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/B-0.json",
+        "bytes": 5510,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/B-2.json",
+        "bytes": 5867,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/A-2.json",
+        "bytes": 5867,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/layout.json",
+        "bytes": 30,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/A-0.json",
+        "bytes": 5510,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/A-1.json",
+        "bytes": 5633,
+        "limitBytes": 69632,
+        "within": true
+      },
+      {
+        "path": "captions/B-1.json",
+        "bytes": 5476,
+        "limitBytes": 69632,
+        "within": true
+      }
+    ]
+  },
+  "network": [
+    {
+      "path": "",
+      "status": 200,
+      "bytes": 586,
+      "ms": 13
+    },
+    {
+      "path": "assets/main-xc1atpRB.js",
+      "status": 200,
+      "bytes": 197,
+      "ms": 11
+    },
+    {
+      "path": "assets/CompareApp-D73YJF95.css",
+      "status": 200,
+      "bytes": 5972,
+      "ms": 11
+    },
+    {
+      "path": "assets/CompareApp-Ca5epDQf.js",
+      "status": 200,
+      "bytes": 9276,
+      "ms": 12
+    },
+    {
+      "path": "assets/types-BSPfuQjB.js",
+      "status": 200,
+      "bytes": 187360,
+      "ms": 27
+    },
+    {
+      "path": "captions/A-1.json",
+      "status": 200,
+      "bytes": 5633,
+      "ms": 12
+    },
+    {
+      "path": "captions/B-1.json",
+      "status": 200,
+      "bytes": 5476,
+      "ms": 12
+    },
+    {
+      "path": "captions/A-0.json",
+      "status": 200,
+      "bytes": 5510,
+      "ms": 22
+    },
+    {
+      "path": "captions/B-0.json",
+      "status": 200,
+      "bytes": 5510,
+      "ms": 22
+    },
+    {
+      "path": "captions/B-2.json",
+      "status": 200,
+      "bytes": 5867,
+      "ms": 10
+    },
+    {
+      "path": "captions/A-2.json",
+      "status": 200,
+      "bytes": 5867,
+      "ms": 11
+    },
+    {
+      "path": "publication.html",
+      "status": 200,
+      "bytes": 511,
+      "ms": 23
+    },
+    {
+      "path": "assets/types-BSPfuQjB.js",
+      "status": 304,
+      "bytes": 0,
+      "ms": null
+    },
+    {
+      "path": "assets/publication-DtCYCkmq.css",
+      "status": 200,
+      "bytes": 1469,
+      "ms": 6
+    },
+    {
+      "path": "assets/publication-BU6Kz5a-.js",
+      "status": 200,
+      "bytes": 2726,
+      "ms": 8
+    },
+    {
+      "path": "captions/layout.json",
+      "status": 200,
+      "bytes": 30,
+      "ms": 6
+    },
+    {
+      "path": "captions/A-0.json",
+      "status": 200,
+      "bytes": 5510,
+      "ms": 17
+    },
+    {
+      "path": "compare.html",
+      "status": 200,
+      "bytes": 589,
+      "ms": 15
+    },
+    {
+      "path": "assets/CompareApp-D73YJF95.css",
+      "status": 304,
+      "bytes": 0,
+      "ms": null
+    },
+    {
+      "path": "assets/CompareApp-Ca5epDQf.js",
+      "status": 304,
+      "bytes": 0,
+      "ms": null
+    },
+    {
+      "path": "assets/types-BSPfuQjB.js",
+      "status": 304,
+      "bytes": 0,
+      "ms": null
+    },
+    {
+      "path": "assets/compare-xc1atpRB.js",
+      "status": 200,
+      "bytes": 197,
+      "ms": 13
+    },
+    {
+      "path": "captions/A-1.json",
+      "status": 200,
+      "bytes": 5633,
+      "ms": 16
+    },
+    {
+      "path": "captions/B-1.json",
+      "status": 200,
+      "bytes": 5476,
+      "ms": 16
+    }
+  ],
+  "waits": [
+    {
+      "zone": 1,
+      "readySelector": "main[data-ready=\"compare-1\"]",
+      "articles": 32,
+      "firstId": 33,
+      "lastId": 64,
+      "waitedMs": 40
+    },
+    {
+      "zone": 0,
+      "readySelector": "main[data-ready=\"compare-0\"]",
+      "articles": 32,
+      "firstId": 1,
+      "lastId": 32,
+      "waitedMs": 37
+    },
+    {
+      "zone": 2,
+      "readySelector": "main[data-ready=\"compare-2\"]",
+      "articles": 32,
+      "firstId": 65,
+      "lastId": 96,
+      "waitedMs": 36
+    },
+    {
+      "zone": 1,
+      "readySelector": "main[data-ready=\"compare-1\"]",
+      "articles": 32,
+      "firstId": 33,
+      "lastId": 64,
+      "waitedMs": 18
+    },
+    {
+      "zone": 1,
+      "readySelector": "main[data-ready=\"compare-1\"]",
+      "articles": 32,
+      "firstId": 33,
+      "lastId": 64,
+      "waitedMs": 58
+    }
+  ],
+  "leakage": {
+    "globalMarkersScanned": [
+      "内审",
+      "未公开样本",
+      "data-audience",
+      "draftHtml",
+      "\"staff\"",
+      "sourceMarkup",
+      "【内审样本 A-001】",
+      "【内审样本 A-009】",
+      "【内审样本 A-017】",
+      "【内审样本 A-025】",
+      "【内审样本 A-033】",
+      "【内审样本 A-036】",
+      "【内审样本 A-041】",
+      "【内审样本 A-049】",
+      "【内审样本 A-057】",
+      "【内审样本 A-065】",
+      "【内审样本 A-073】",
+      "【内审样本 A-081】",
+      "【内审样本 A-089】",
+      "【内审样本 B-001】",
+      "【内审样本 B-009】",
+      "【内审样本 B-017】",
+      "【内审样本 B-025】",
+      "【内审样本 B-033】",
+      "【内审样本 B-036】撤回原句样本",
+      "【内审样本 B-041】",
+      "【内审样本 B-049】",
+      "【内审样本 B-057】",
+      "【内审样本 B-065】",
+      "【内审样本 B-073】",
+      "【内审样本 B-081】",
+      "【内审样本 B-089】"
+    ],
+    "responseBodiesScanned": 24,
+    "domSnapshotsScanned": 3,
+    "violations": []
+  },
+  "screenshots": [
+    "z1-all.png",
+    "z1-changed.png",
+    "z1-a-only.png",
+    "z1-b-only.png",
+    "z1-neither.png",
+    "z0-all.png",
+    "z0-neither.png",
+    "z0-same.png",
+    "z2-all.png",
+    "z1-return.png",
+    "link-roundtrip.png"
+  ],
+  "failures": [],
+  "ok": true
+}

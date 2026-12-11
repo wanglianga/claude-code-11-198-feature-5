@@ -150,7 +150,7 @@ async function walkPhase(label, policy, browser) {
     }
   });
 
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}publication.html`, { waitUntil: 'networkidle' });
   const summary = { label, views: [], published: 0, blank: 0 };
 
   for (const edition of ['A', 'B']) {
